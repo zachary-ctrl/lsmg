@@ -626,6 +626,11 @@ main { overflow: visible; min-width: 0; }
 .lsmg-about-properties p {line-height:1.8;color:#c5c5c5;max-width:95ch}
 .lsmg-about-properties a {display:inline-block;margin:2px 8px 2px 0;text-decoration:underline;
  text-decoration-color:var(--lsmg-red);text-underline-offset:5px;color:#fff}
+/* The ecosystem block sits on the cream "Why we exist" section: use dark text there (was white on cream) */
+.about-v3-statement .lsmg-about-properties p{color:#2b2722}
+.about-v3-statement .lsmg-about-properties strong{color:#070707}
+.about-v3-statement .lsmg-about-properties a{color:#070707;font-weight:600;text-decoration-color:var(--lsmg-red)}
+.about-v3-statement .lsmg-about-properties a:hover{color:var(--lsmg-red)}
 @media(min-width:1220px) and (max-width:1590px) {
   .v2-hero {grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr)}
   .v2-hero h1 {font-size:clamp(62px,8vw,133px)}
@@ -738,4 +743,11 @@ html, body { max-width:100%; overflow-x:clip; }
   .redesign-header-row { min-width:0; }
   .redesign-logo { flex:0 0 auto; }
   .redesign-burger { flex:0 0 auto; }
+}
+
+/* Headlines must fit their container on narrow phones: never wider than the screen, wrap long words */
+.about-v3-big-copy,.about-v3-hero h1,.about-v3-section-head h2,.v2-hero h1{max-width:100%;overflow-wrap:anywhere}
+.about-v3-big-copy em{display:inline;white-space:normal}
+@media (max-width:480px){
+  .about-v3-big-copy{font-size:clamp(40px,13.5vw,64px);line-height:.9}
 }

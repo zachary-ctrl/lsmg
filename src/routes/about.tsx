@@ -67,8 +67,9 @@ function AboutPage() {
             <p>
               Last Shot Media Group is an independent, Black-owned creative holding company
               founded in 2020 by Morehouse men Zachary Heneden and Julien Serrano-O’Neil.
-              LSMG connects talent, public relations, production, editorial publishing and
-              brand partnerships through one creative ecosystem.
+              Operating across Orlando, Dallas, New York and Atlanta, LSMG connects talent,
+              public relations, production, editorial publishing and brand partnerships
+              through one creative ecosystem.
             </p>
           </div>
         </div>
