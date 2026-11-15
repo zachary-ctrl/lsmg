@@ -24,6 +24,26 @@ export type Model = {
 
 export const MODELS: Model[] = [
   {
+    slug: 'amora',
+    name: 'Amora',
+    types: ['Editorial', 'Runway'],
+    specs: { height: "5'9\"", bust: '32"', waist: '24"' },
+    imagePaths: [
+      '/models/amora-1.jpg',
+      '/models/amora-2.jpg',
+      '/models/amora-3.jpg',
+      '/models/amora-4.jpg',
+      '/models/amora-5.jpg',
+      '/models/amora-6.jpg',
+      '/models/amora-7.jpg',
+      '/models/amora-8.jpg',
+      '/models/amora-9.jpg',
+      '/models/amora-10.jpg',
+    ],
+    bio: 'Amora brings a confident editorial presence and fluid runway movement to every production. Her range suits fashion stories, designer showcases, and campaigns that call for polished, modern energy.',
+    featured: true,
+  },
+  {
     slug: 'lina-antunes',
     name: 'Lina Antunes',
     city: '',
@@ -125,6 +145,25 @@ export const MODELS: Model[] = [
     featured: true,
   },
   {
+    slug: 'lailah',
+    name: 'Lailah',
+    types: ['Editorial', 'Fashion', 'Beauty'],
+    specs: { height: '', bust: '', waist: '' },
+    imagePaths: [
+      '/models/lailah-1.jpg',
+      '/models/lailah-2.jpg',
+      '/models/lailah-3.jpg',
+      '/models/lailah-4.jpg',
+      '/models/lailah-5.jpg',
+      '/models/lailah-6.jpg',
+      '/models/lailah-7.jpg',
+      '/models/lailah-8.jpg',
+      '/models/lailah-9.jpg',
+    ],
+    bio: 'A fashion-forward model with a portfolio that moves between sculptural monochrome, playful Y2K styling and polished editorial fashion.',
+    featured: true,
+  },
+  {
     slug: 'wovie',
     name: 'Wovie',
     city: 'TBD',
@@ -162,6 +201,25 @@ export const MODELS: Model[] = [
 
 /** Intrinsic pixel widths of local talent images — used to cap responsive srcsets (never upscale). */
 export const IMAGE_WIDTHS: Record<string, number> = {
+  '/models/amora-1.jpg': 864,
+  '/models/amora-2.jpg': 864,
+  '/models/amora-3.jpg': 864,
+  '/models/amora-4.jpg': 961,
+  '/models/amora-5.jpg': 896,
+  '/models/amora-6.jpg': 1200,
+  '/models/amora-7.jpg': 1440,
+  '/models/amora-8.jpg': 1440,
+  '/models/amora-9.jpg': 1440,
+  '/models/amora-10.jpg': 1440,
+  '/models/lailah-1.jpg': 1440,
+  '/models/lailah-2.jpg': 1440,
+  '/models/lailah-3.jpg': 1440,
+  '/models/lailah-4.jpg': 1152,
+  '/models/lailah-5.jpg': 1152,
+  '/models/lailah-6.jpg': 1152,
+  '/models/lailah-7.jpg': 1152,
+  '/models/lailah-8.jpg': 1500,
+  '/models/lailah-9.jpg': 1152,
 
 
 
