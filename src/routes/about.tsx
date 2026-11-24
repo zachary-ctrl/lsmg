@@ -26,7 +26,7 @@ const TEAM: Member[] = [
     shortRole: 'Co-CEO · Creative Director',
     bio: 'Zachary co-founded Last Shot Media Group to build the kind of creative infrastructure talent rarely gets in one place. He leads creative direction, PR execution, original series development, editorial output and day-to-day work across LSMG properties, including LEDGERA.',
     tags: ['Co-CEO', 'Creative Director', 'Editor In Chief'],
-    image: '/team/zachary.jpg',
+    image: '/team/zachary-heneden.jpg',
   },
   {
     name: "Julien Serrano-O'Neil",
