@@ -164,6 +164,26 @@ export const MODELS: Model[] = [
     featured: true,
   },
   {
+    slug: 'abby',
+    name: 'Abby',
+    city: '',
+    types: ['Editorial', 'Beauty', 'Content'],
+    specs: { height: '', bust: '', waist: '' },
+    imagePaths: [
+      '/models/abby/abby-01.jpg',
+      '/models/abby/abby-02.jpg',
+      '/models/abby/abby-03.jpg',
+      '/models/abby/abby-04.jpg',
+      '/models/abby/abby-05.jpg',
+      '/models/abby/abby-06.jpg',
+      '/models/abby/abby-07.jpg',
+      '/models/abby/abby-08.jpg',
+    ],
+    imageSource: 'LEDGERA Faces',
+    bio: 'A shape-shifting model who changes the look on purpose, moving between sunlit polka-dot editorials, warm vintage film portraits and after-dark special-effects glam. Hair, glam and attitude do the work.',
+    featured: true,
+  },
+  {
     slug: 'wovie',
     name: 'Wovie',
     city: 'TBD',
@@ -220,6 +240,14 @@ export const IMAGE_WIDTHS: Record<string, number> = {
   '/models/lailah-7.jpg': 1152,
   '/models/lailah-8.jpg': 1500,
   '/models/lailah-9.jpg': 1152,
+  '/models/abby/abby-01.jpg': 1206,
+  '/models/abby/abby-02.jpg': 1206,
+  '/models/abby/abby-03.jpg': 1206,
+  '/models/abby/abby-04.jpg': 1206,
+  '/models/abby/abby-05.jpg': 1206,
+  '/models/abby/abby-06.jpg': 1206,
+  '/models/abby/abby-07.jpg': 1206,
+  '/models/abby/abby-08.jpg': 1206,
 
 
 
