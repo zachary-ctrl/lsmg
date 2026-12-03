@@ -217,6 +217,24 @@ export const MODELS: Model[] = [
     bio: 'Paula Ramos joins the LSMG roster across modeling and sports. A volleyball athlete with a strong, fitness-forward presence, she brings natural energy to activewear, athletic and lifestyle campaigns, sports brand partnerships and commercial work.',
     featured: true,
   },
+  {
+    slug: 'ty-andrews',
+    name: 'Ty Andrews',
+    city: '',
+    types: ['Sports', 'Football', 'Streetwear'],
+    roles: ['Athlete', 'Model'],
+    specs: { height: '', bust: '', waist: '' },
+    imagePaths: [
+      '/models/ty-andrews/ty-andrews-01.jpg',
+      '/models/ty-andrews/ty-andrews-02.jpg',
+      '/models/ty-andrews/ty-andrews-03.jpg',
+      '/models/ty-andrews/ty-andrews-04.jpg',
+      '/models/ty-andrews/ty-andrews-05.jpg',
+    ],
+    imageSource: 'LEDGERA Faces',
+    bio: 'Ty Andrews joins the LSMG roster across modeling and sports. A football athlete and fashion model with a passion for streetwear, athletic fashion and lifestyle campaigns, he builds his personal brand around discipline, faith, individuality and legacy.',
+    featured: true,
+  },
 ]
 
 /** Intrinsic pixel widths of local talent images — used to cap responsive srcsets (never upscale). */
@@ -248,6 +266,11 @@ export const IMAGE_WIDTHS: Record<string, number> = {
   '/models/abby/abby-06.jpg': 1206,
   '/models/abby/abby-07.jpg': 1206,
   '/models/abby/abby-08.jpg': 1206,
+  '/models/ty-andrews/ty-andrews-01.jpg': 1290,
+  '/models/ty-andrews/ty-andrews-02.jpg': 1290,
+  '/models/ty-andrews/ty-andrews-03.jpg': 1290,
+  '/models/ty-andrews/ty-andrews-04.jpg': 1290,
+  '/models/ty-andrews/ty-andrews-05.jpg': 552,
 
 
 
@@ -296,7 +319,7 @@ export const IMAGE_WIDTHS: Record<string, number> = {
 }
 
 /** Sports-category order: these athletes are also listed under Models. */
-export const SPORTS_TALENT_SLUGS = ['paula-ramos'] as const
+export const SPORTS_TALENT_SLUGS = ['paula-ramos', 'ty-andrews'] as const
 
 /** Music-category order: these artists are also listed under Models. */
 export const MUSIC_TALENT_SLUGS = ['jada', 'halie', 'wovie'] as const
