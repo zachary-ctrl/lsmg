@@ -10,6 +10,8 @@ export type Model = {
   }
   imagePaths: string[]
   videoPath?: string
+  /** An additional portfolio clip alongside the main reel. */
+  portfolioVideoPath?: string
   /** VP9/Opus copy of the reel for browsers without H.264 support. */
   videoWebmPath?: string
   /** Poster frame for the reel (should match the video's aspect ratio). */
@@ -198,6 +200,7 @@ export const MODELS: Model[] = [
       '/models/wovie/wovie-03.webp',
     ],
     videoPath: '/models/wovie/wovie-reel.mp4',
+    portfolioVideoPath: '/models/wovie/wovie-portfolio-video.mp4',
     videoWebmPath: '/models/wovie/wovie-reel.webm',
     videoPoster: '/models/wovie/wovie-reel-poster.jpg',
     bio: 'Wovie is a model, singer and recording artist. Her portfolio features beauty portraits and styled editorials, with a visual approach that carries from modeling into music.',

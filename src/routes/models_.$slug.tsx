@@ -77,7 +77,7 @@ function ModelProfilePage() {
             decoding="async"
           />
           <span className="model-profile-shot-count">
-            {model.imagePaths.length} shots{model.videoPath ? ' · 1 reel' : ''}
+            {model.imagePaths.length} shots{model.videoPath ? ' · 1 reel' : ''}{model.portfolioVideoPath ? ' · 1 video' : ''}
           </span>
         </div>
 
@@ -139,6 +139,31 @@ function ModelProfilePage() {
               {model.videoWebmPath && <source src={model.videoWebmPath} type="video/webm" />}
               Your browser does not support embedded video.{' '}
               <a href={model.videoPath}>Download {model.name}’s reel</a>.
+            </video>
+          </div>
+        </section>
+      )}
+
+      {model.portfolioVideoPath && (
+        <section className="model-profile-reel" aria-label={`${model.name} performance clip`}>
+          <div className="model-profile-gallery-head">
+            <span className="mdl-eyebrow">Motion · No audio</span>
+            <h2>{model.name} in Motion</h2>
+          </div>
+          <div className="model-profile-reel-frame" style={{ maxWidth: 480 }}>
+            <video
+              className="model-profile-reel-video"
+              poster={hero.src}
+              width={432}
+              height={768}
+              style={{ height: 'auto', aspectRatio: '9 / 16' }}
+              controls
+              playsInline
+              preload="none"
+            >
+              <source src={model.portfolioVideoPath} type="video/mp4" />
+              Your browser does not support embedded video.{' '}
+              <a href={model.portfolioVideoPath}>Open {model.name}’s portfolio video</a>.
             </video>
           </div>
         </section>
