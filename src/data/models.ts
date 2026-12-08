@@ -20,6 +20,8 @@ export type Model = {
   imageSource?: string
   bio: string
   featured: boolean
+  /** Editorial portfolio only; never imply LSMG representation or booking. */
+  editorialPortfolio?: true
 }
 
 export const MODELS: Model[] = [
@@ -316,6 +318,12 @@ export const IMAGE_WIDTHS: Record<string, number> = {
   '/models/wovie/wovie-02.jpg': 1188,
   '/models/wovie/wovie-03.jpg': 1188,
   '/models/wovie/wovie-reel-poster.jpg': 720,
+  '/models/sultana/sultana-01.webp': 1013,
+  '/models/sultana/sultana-02.webp': 1013,
+  '/models/sultana/sultana-03.webp': 1013,
+  '/models/sultana/sultana-04.webp': 1056,
+  '/models/sultana/sultana-06.webp': 1400,
+  '/models/sultana/sultana-07.webp': 1400,
 }
 
 /** Sports-category order: these athletes are also listed under Models. */
@@ -328,6 +336,28 @@ export function hasKnownCity(model: Model) {
   return Boolean(model.city) && model.city !== 'TBD'
 }
 
+export const EDITORIAL_PORTFOLIOS: Model[] = [
+  {
+    slug: 'sultana',
+    name: 'Sultana',
+    city: '',
+    types: ['Beauty', 'Editorial', 'Fashion'],
+    specs: { height: '', bust: '', waist: '' },
+    imagePaths: [
+      '/models/sultana/sultana-01.webp',
+      '/models/sultana/sultana-03.webp',
+      '/models/sultana/sultana-02.webp',
+      '/models/sultana/sultana-04.webp',
+      '/models/sultana/sultana-06.webp',
+      '/models/sultana/sultana-07.webp',
+    ],
+    bio: 'A selection from Sultana’s portfolio, from close-up beauty portraits to a studio streetwear series. Sultana also appears in LEDGERA Issue No. 08.',
+    featured: false,
+    editorialPortfolio: true,
+  },
+]
+
 export function getModelBySlug(slug: string) {
-  return MODELS.find((model) => model.slug === slug)
+  return MODELS.find((model) => model.slug === slug) ??
+    EDITORIAL_PORTFOLIOS.find((model) => model.slug === slug)
 }

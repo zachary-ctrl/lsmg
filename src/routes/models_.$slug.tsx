@@ -17,15 +17,15 @@ export const Route = createFileRoute('/models_/$slug')({
     }
 
     const roles = (model.roles ?? ['Model']).map((role) => role.toLowerCase()).join(' and ')
-    const description = hasKnownCity(model)
+    const description = model.editorialPortfolio ? model.bio : hasKnownCity(model)
       ? `${model.name} is a ${model.city}-based ${model.types.join(' and ')} ${roles} represented by Last Shot Media Group.`
       : `${model.name} is a ${model.types.join(' and ')} ${roles} represented by Last Shot Media Group.`
 
     return {
       meta: [
-        { title: `${model.name} | LSMG Models & Talent` },
+        { title: model.editorialPortfolio ? model.name + ' | LSMG Editorial Portfolio' : model.name + ' | LSMG Models & Talent' },
         { name: 'description', content: description },
-        { property: 'og:title', content: `${model.name} | LSMG Models & Talent` },
+        { property: 'og:title', content: model.editorialPortfolio ? model.name + ' | LSMG Editorial Portfolio' : model.name + ' | LSMG Models & Talent' },
         { property: 'og:description', content: description },
         { property: 'og:image', content: absoluteUrl(model.imagePaths[0]) },
       ],
@@ -71,7 +71,7 @@ function ModelProfilePage() {
             src={hero.src}
             srcSet={hero.srcSet}
             sizes="(min-width: 1024px) 50vw, 100vw"
-            alt={`${model.name}, ${model.types.join(' and ')} talent represented by LSMG`}
+            alt={model.editorialPortfolio ? model.name + ' beauty portrait' : `${model.name}, ${model.types.join(' and ')} talent represented by LSMG`}
             className="model-profile-image"
             fetchPriority="high"
             decoding="async"
@@ -83,9 +83,9 @@ function ModelProfilePage() {
 
         <div className="model-profile-info">
           <Link to="/models" className="model-profile-back">
-            ← Back to roster
+            {model.editorialPortfolio ? '← Back to portfolios' : '← Back to roster'}
           </Link>
-          <span className="mdl-eyebrow">{hasKnownCity(model) ? `${model.city} · ` : ''}{roleLabel} · LSMG Talent</span>
+          <span className="mdl-eyebrow">{model.editorialPortfolio ? 'LSMG Editorial Portfolio' : <>{hasKnownCity(model) ? `${model.city} · ` : ''}{roleLabel} · LSMG Talent</>}</span>
           <h1>{model.name}</h1>
           <div className="model-profile-types">
             {model.types.map((type) => (
@@ -108,9 +108,15 @@ function ModelProfilePage() {
               Photography via {model.imageSource}
             </p>
           )}
-          <Link to="/contact" className="mdl-btn mdl-btn-primary model-profile-book">
-            Book {model.name}
-          </Link>
+          {model.editorialPortfolio ? (
+            <a href="https://ledgeramagazine.com/magazine/issue-08/" className="mdl-btn mdl-btn-primary model-profile-book">
+              Read LEDGERA Issue 08
+            </a>
+          ) : (
+            <Link to="/contact" className="mdl-btn mdl-btn-primary model-profile-book">
+              Book {model.name}
+            </Link>
+          )}
         </div>
       </div>
 

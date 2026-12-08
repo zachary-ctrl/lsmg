@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useEffect, useMemo, useState } from 'react'
-import { IMAGE_WIDTHS, MODELS, MUSIC_TALENT_SLUGS, SPORTS_TALENT_SLUGS, hasKnownCity, type Model } from '../data/models'
+import { EDITORIAL_PORTFOLIOS, IMAGE_WIDTHS, MODELS, MUSIC_TALENT_SLUGS, SPORTS_TALENT_SLUGS, hasKnownCity, type Model } from '../data/models'
 import { responsiveImage } from '../lib/netlify-image'
 
 export const Route = createFileRoute('/models')({
@@ -226,6 +226,30 @@ function TalentPage() {
                   )
                 })}
               </div>
+
+              {activeCategory === 'Models' && (
+                <section className="mt-20 border-t border-white/10 pt-10" aria-labelledby="editorial-portfolios">
+                  <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.3em] text-[var(--red)]">LSMG / Editorial</div>
+                  <h3 id="editorial-portfolios" className="font-['Bebas_Neue'] text-5xl uppercase sm:text-6xl">Editorial Portfolios</h3>
+                  <p className="mb-7 mt-3 max-w-2xl text-base text-white/55">
+                    Selected editorial collaborations, separate from the LSMG representation roster.
+                  </p>
+                  <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                    {EDITORIAL_PORTFOLIOS.map((model) => (
+                      <Link key={model.slug} to="/models/$slug" params={{ slug: model.slug }} className="group block">
+                        <div className="aspect-[4/5] overflow-hidden bg-[#0d0d0d]">
+                          <img src={model.imagePaths[0]} alt={`${model.name} beauty portrait`}
+                            className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.025]" loading="lazy" />
+                        </div>
+                        <div className="flex items-center justify-between gap-3 border-b border-white/10 py-4">
+                          <span className="font-['Bebas_Neue'] text-3xl tracking-wide">{model.name}</span>
+                          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--red)]">View portfolio →</span>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </section>
+              )}
 
               {activeCategory === 'Models' && <div className="mt-20 border border-white/10 bg-[#080808] p-8 sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-10">
                 <div>

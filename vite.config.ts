@@ -4,7 +4,7 @@ import viteReact from '@vitejs/plugin-react'
 import viteTsConfigPaths from 'vite-tsconfig-paths'
 import tailwindcss from '@tailwindcss/vite'
 import netlify from '@netlify/vite-plugin-tanstack-start'
-import { MODELS } from './src/data/models'
+import { EDITORIAL_PORTFOLIOS, MODELS } from './src/data/models'
 
 const config = defineConfig({
   plugins: [
@@ -14,7 +14,7 @@ const config = defineConfig({
     tailwindcss(),
     netlify(),
     tanstackStart({
-      pages: MODELS.map((model) => ({
+      pages: [...MODELS, ...EDITORIAL_PORTFOLIOS].map((model) => ({
         path: `/models/${model.slug}`,
         prerender: { enabled: true },
       })),
