@@ -66,7 +66,7 @@ function TalentPage() {
 
   return (
     <div className="min-h-screen bg-black text-white">
-      <section className="relative overflow-hidden border-b border-white/10 px-4 pb-16 pt-32 sm:px-6 lg:px-10 lg:pb-24 lg:pt-40">
+      <section className="lsmg-talent-heading relative overflow-hidden border-b border-white/10 px-4 pb-16 pt-32 sm:px-6 lg:px-10 lg:pb-24 lg:pt-40">
         <div className="pointer-events-none absolute inset-0 opacity-35" aria-hidden="true">
           <div className="absolute left-0 top-0 h-px w-full bg-[var(--red)]" />
           <div className="absolute right-[-10%] top-16 h-80 w-80 rounded-full bg-[var(--red)]/20 blur-[120px]" />
@@ -89,7 +89,7 @@ function TalentPage() {
             <div className="lg:text-right">
               <Link
                 to="/contact"
-                className="inline-flex border border-[var(--red)] bg-[var(--red)] px-6 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-white transition hover:bg-transparent"
+                className="lsmg-talent-cta inline-flex border border-[var(--red)] bg-[var(--red)] px-6 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-white transition hover:bg-transparent"
               >
                 Representation Inquiry →
               </Link>
@@ -98,7 +98,7 @@ function TalentPage() {
         </div>
       </section>
 
-      <section className="sticky top-[70px] z-20 border-b border-white/10 bg-black/95 px-4 backdrop-blur sm:px-6 lg:px-10">
+      <section className="lsmg-talent-tabs sticky top-[70px] z-20 border-b border-white/10 bg-black/95 px-4 backdrop-blur sm:px-6 lg:px-10">
         <div className="mx-auto flex max-w-[1400px] gap-6 overflow-x-auto py-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {CATEGORIES.map((category) => (
             <button
@@ -153,7 +153,7 @@ function TalentPage() {
               <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {(rosterFor[activeCategory] ?? []).map((model) => (
                   <article key={model.slug} className="group">
-                    <div className="relative aspect-[4/5] overflow-hidden bg-[#0d0d0d]">
+                    <div className="lsmg-talent-portrait relative aspect-[4/5] overflow-hidden bg-[#0d0d0d]">
                       <img
                         src={netlifyImage(model.imagePaths[0], 800, 1000, 75)}
                         alt={`${model.name} — represented by Last Shot Media Group`}
@@ -183,7 +183,7 @@ function TalentPage() {
                 ))}
               </div>
 
-              {activeCategory === 'Models' && <div className="mt-20 border border-white/10 bg-[#080808] p-8 sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-10">
+              {activeCategory === 'Models' && <div className="lsmg-talent-editorial mt-20 border border-white/10 bg-[#080808] p-8 sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-10">
                 <div>
                   <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.3em] text-[var(--red)]">
                     LEDGERA / Models
@@ -197,7 +197,7 @@ function TalentPage() {
                   href="https://ledgeramagazine.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-8 inline-flex border border-white/20 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.2em] transition hover:border-[var(--red)] hover:text-[var(--red)] lg:mt-0"
+                  className="lsmg-talent-cta mt-8 inline-flex border border-white/20 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.2em] transition hover:border-[var(--red)] hover:text-[var(--red)] lg:mt-0"
                 >
                   Explore LEDGERA →
                 </a>
