@@ -20,6 +20,7 @@ import { Route as PressRouteImport } from './routes/press'
 import { Route as PrRouteImport } from './routes/pr'
 import { Route as ModelsRouteImport } from './routes/models'
 import { Route as MediaRouteImport } from './routes/media'
+import { Route as InternshipsRouteImport } from './routes/internships'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as BookingRouteImport } from './routes/booking'
 import { Route as ApplyRouteImport } from './routes/apply'
@@ -87,6 +88,11 @@ const ModelsRoute = ModelsRouteImport.update({
 const MediaRoute = MediaRouteImport.update({
   id: '/media',
   path: '/media',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InternshipsRoute = InternshipsRouteImport.update({
+  id: '/internships',
+  path: '/internships',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -164,6 +170,7 @@ export interface FileRoutesByFullPath {
   '/apply': typeof ApplyRoute
   '/booking': typeof BookingRoute
   '/contact': typeof ContactRoute
+  '/internships': typeof InternshipsRoute
   '/media': typeof MediaRoute
   '/models': typeof ModelsRoute
   '/pr': typeof PrRoute
@@ -190,6 +197,7 @@ export interface FileRoutesByTo {
   '/apply': typeof ApplyRoute
   '/booking': typeof BookingRoute
   '/contact': typeof ContactRoute
+  '/internships': typeof InternshipsRoute
   '/media': typeof MediaRoute
   '/models': typeof ModelsRoute
   '/pr': typeof PrRoute
@@ -217,6 +225,7 @@ export interface FileRoutesById {
   '/apply': typeof ApplyRoute
   '/booking': typeof BookingRoute
   '/contact': typeof ContactRoute
+  '/internships': typeof InternshipsRoute
   '/media': typeof MediaRoute
   '/models': typeof ModelsRoute
   '/pr': typeof PrRoute
@@ -245,6 +254,7 @@ export interface FileRouteTypes {
     | '/apply'
     | '/booking'
     | '/contact'
+    | '/internships'
     | '/media'
     | '/models'
     | '/pr'
@@ -271,6 +281,7 @@ export interface FileRouteTypes {
     | '/apply'
     | '/booking'
     | '/contact'
+    | '/internships'
     | '/media'
     | '/models'
     | '/pr'
@@ -297,6 +308,7 @@ export interface FileRouteTypes {
     | '/apply'
     | '/booking'
     | '/contact'
+    | '/internships'
     | '/media'
     | '/models'
     | '/pr'
@@ -324,6 +336,7 @@ export interface RootRouteChildren {
   ApplyRoute: typeof ApplyRoute
   BookingRoute: typeof BookingRoute
   ContactRoute: typeof ContactRoute
+  InternshipsRoute: typeof InternshipsRoute
   MediaRoute: typeof MediaRoute
   ModelsRoute: typeof ModelsRoute
   PrRoute: typeof PrRoute
@@ -421,6 +434,13 @@ declare module '@tanstack/react-router' {
       path: '/media'
       fullPath: '/media'
       preLoaderRoute: typeof MediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/internships': {
+      id: '/internships'
+      path: '/internships'
+      fullPath: '/internships'
+      preLoaderRoute: typeof InternshipsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -524,6 +544,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApplyRoute: ApplyRoute,
   BookingRoute: BookingRoute,
   ContactRoute: ContactRoute,
+  InternshipsRoute: InternshipsRoute,
   MediaRoute: MediaRoute,
   ModelsRoute: ModelsRoute,
   PrRoute: PrRoute,
