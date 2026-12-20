@@ -60,8 +60,8 @@ const services = [
     num: '07',
     title: 'Photography & Visual Production',
     copy: 'Editorial photography, event photography, portrait work, campaign imagery and creative direction through the LSMG production team.',
-    href: '/contact',
-    cta: 'Photography Inquiry',
+    href: '/studios',
+    cta: 'Hire LSMG Studios',
   },
   {
     num: '08',
