@@ -92,7 +92,7 @@ function StudiosHirePage() {
         <div className="editorial-container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 48, alignItems: 'center' }}>
           <div>
             <span className="editorial-kicker">LSMG Studios / Hire us</span>
-            <h1 style={{ fontSize: 'clamp(56px, 9vw, 128px)' }}>YOUR EVENT, ON THE RECORD BY MORNING.</h1>
+            <h1 style={{ fontFamily: "'Bebas Neue', sans-serif", fontWeight: 400, fontSize: 'clamp(44px, 6vw, 92px)', lineHeight: 0.9 }}>YOUR EVENT, ON THE RECORD BY MORNING.</h1>
             <p>LSMG Studios is the production arm of Last Shot Media Group, the team behind LEDGERA Magazine. We shoot event recaps and brand shoots for companies, venues, artists and labels, and hand over photos and video that are ready to post.</p>
             <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 30 }}>
               <a href="#inquire" className="editorial-cta red">Start an inquiry ↗</a>
