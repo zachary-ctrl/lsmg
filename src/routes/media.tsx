@@ -80,7 +80,10 @@ function MediaPage() {
             <p style={{ marginBottom: 30 }}>
               LSMG Studios also develops music videos, podcasts, documentary projects and branded content for outside artists, creators and companies.
             </p>
-            <a href="mailto:info@lastshotmediagroup.com?subject=Production%20Inquiry" className="editorial-cta">Production Inquiry ↗</a>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+              <a href="/studios" className="editorial-cta">Event Recaps &amp; Brand Shoots ↗</a>
+              <a href="mailto:info@lastshotmediagroup.com?subject=Production%20Inquiry" className="editorial-cta">Production Inquiry ↗</a>
+            </div>
           </div>
         </div>
       </section>

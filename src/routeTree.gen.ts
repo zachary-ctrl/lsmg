@@ -9,8 +9,13 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WorkRouteImport } from './routes/work'
 import { Route as WatchRouteImport } from './routes/watch'
 import { Route as UploadRouteImport } from './routes/upload'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as StudiosRouteImport } from './routes/studios'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PressRouteImport } from './routes/press'
 import { Route as PrRouteImport } from './routes/pr'
 import { Route as ModelsRouteImport } from './routes/models'
@@ -24,10 +29,16 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as TribecaIndexRouteImport } from './routes/tribeca.index'
 import { Route as CultureLedgerIndexRouteImport } from './routes/culture-ledger.index'
 import { Route as TribecaScheduleRouteImport } from './routes/tribeca.schedule'
+import { Route as PublicFiguresSandraFatmiHallRouteImport } from './routes/public-figures.sandra-fatmi-hall'
 import { Route as ModelsSlugRouteImport } from './routes/models_.$slug'
 import { Route as CultureLedgerArticleSlugRouteImport } from './routes/culture-ledger.$articleSlug'
 import { Route as TribecaFilmsFilmSlugRouteImport } from './routes/tribeca.films.$filmSlug'
 
+const WorkRoute = WorkRouteImport.update({
+  id: '/work',
+  path: '/work',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WatchRoute = WatchRouteImport.update({
   id: '/watch',
   path: '/watch',
@@ -36,6 +47,26 @@ const WatchRoute = WatchRouteImport.update({
 const UploadRoute = UploadRouteImport.update({
   id: '/upload',
   path: '/upload',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudiosRoute = StudiosRouteImport.update({
+  id: '/studios',
+  path: '/studios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PressRoute = PressRouteImport.update({
@@ -103,6 +134,12 @@ const TribecaScheduleRoute = TribecaScheduleRouteImport.update({
   path: '/tribeca/schedule',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PublicFiguresSandraFatmiHallRoute =
+  PublicFiguresSandraFatmiHallRouteImport.update({
+    id: '/public-figures/sandra-fatmi-hall',
+    path: '/public-figures/sandra-fatmi-hall',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ModelsSlugRoute = ModelsSlugRouteImport.update({
   id: '/models_/$slug',
   path: '/models/$slug',
@@ -131,10 +168,16 @@ export interface FileRoutesByFullPath {
   '/models': typeof ModelsRoute
   '/pr': typeof PrRoute
   '/press': typeof PressRoute
+  '/privacy': typeof PrivacyRoute
+  '/services': typeof ServicesRoute
+  '/studios': typeof StudiosRoute
+  '/terms': typeof TermsRoute
   '/upload': typeof UploadRoute
   '/watch': typeof WatchRoute
+  '/work': typeof WorkRoute
   '/culture-ledger/$articleSlug': typeof CultureLedgerArticleSlugRoute
   '/models/$slug': typeof ModelsSlugRoute
+  '/public-figures/sandra-fatmi-hall': typeof PublicFiguresSandraFatmiHallRoute
   '/tribeca/schedule': typeof TribecaScheduleRoute
   '/culture-ledger/': typeof CultureLedgerIndexRoute
   '/tribeca/': typeof TribecaIndexRoute
@@ -151,10 +194,16 @@ export interface FileRoutesByTo {
   '/models': typeof ModelsRoute
   '/pr': typeof PrRoute
   '/press': typeof PressRoute
+  '/privacy': typeof PrivacyRoute
+  '/services': typeof ServicesRoute
+  '/studios': typeof StudiosRoute
+  '/terms': typeof TermsRoute
   '/upload': typeof UploadRoute
   '/watch': typeof WatchRoute
+  '/work': typeof WorkRoute
   '/culture-ledger/$articleSlug': typeof CultureLedgerArticleSlugRoute
   '/models/$slug': typeof ModelsSlugRoute
+  '/public-figures/sandra-fatmi-hall': typeof PublicFiguresSandraFatmiHallRoute
   '/tribeca/schedule': typeof TribecaScheduleRoute
   '/culture-ledger': typeof CultureLedgerIndexRoute
   '/tribeca': typeof TribecaIndexRoute
@@ -172,10 +221,16 @@ export interface FileRoutesById {
   '/models': typeof ModelsRoute
   '/pr': typeof PrRoute
   '/press': typeof PressRoute
+  '/privacy': typeof PrivacyRoute
+  '/services': typeof ServicesRoute
+  '/studios': typeof StudiosRoute
+  '/terms': typeof TermsRoute
   '/upload': typeof UploadRoute
   '/watch': typeof WatchRoute
+  '/work': typeof WorkRoute
   '/culture-ledger/$articleSlug': typeof CultureLedgerArticleSlugRoute
   '/models_/$slug': typeof ModelsSlugRoute
+  '/public-figures/sandra-fatmi-hall': typeof PublicFiguresSandraFatmiHallRoute
   '/tribeca/schedule': typeof TribecaScheduleRoute
   '/culture-ledger/': typeof CultureLedgerIndexRoute
   '/tribeca/': typeof TribecaIndexRoute
@@ -194,10 +249,16 @@ export interface FileRouteTypes {
     | '/models'
     | '/pr'
     | '/press'
+    | '/privacy'
+    | '/services'
+    | '/studios'
+    | '/terms'
     | '/upload'
     | '/watch'
+    | '/work'
     | '/culture-ledger/$articleSlug'
     | '/models/$slug'
+    | '/public-figures/sandra-fatmi-hall'
     | '/tribeca/schedule'
     | '/culture-ledger/'
     | '/tribeca/'
@@ -214,10 +275,16 @@ export interface FileRouteTypes {
     | '/models'
     | '/pr'
     | '/press'
+    | '/privacy'
+    | '/services'
+    | '/studios'
+    | '/terms'
     | '/upload'
     | '/watch'
+    | '/work'
     | '/culture-ledger/$articleSlug'
     | '/models/$slug'
+    | '/public-figures/sandra-fatmi-hall'
     | '/tribeca/schedule'
     | '/culture-ledger'
     | '/tribeca'
@@ -234,10 +301,16 @@ export interface FileRouteTypes {
     | '/models'
     | '/pr'
     | '/press'
+    | '/privacy'
+    | '/services'
+    | '/studios'
+    | '/terms'
     | '/upload'
     | '/watch'
+    | '/work'
     | '/culture-ledger/$articleSlug'
     | '/models_/$slug'
+    | '/public-figures/sandra-fatmi-hall'
     | '/tribeca/schedule'
     | '/culture-ledger/'
     | '/tribeca/'
@@ -255,10 +328,16 @@ export interface RootRouteChildren {
   ModelsRoute: typeof ModelsRoute
   PrRoute: typeof PrRoute
   PressRoute: typeof PressRoute
+  PrivacyRoute: typeof PrivacyRoute
+  ServicesRoute: typeof ServicesRoute
+  StudiosRoute: typeof StudiosRoute
+  TermsRoute: typeof TermsRoute
   UploadRoute: typeof UploadRoute
   WatchRoute: typeof WatchRoute
+  WorkRoute: typeof WorkRoute
   CultureLedgerArticleSlugRoute: typeof CultureLedgerArticleSlugRoute
   ModelsSlugRoute: typeof ModelsSlugRoute
+  PublicFiguresSandraFatmiHallRoute: typeof PublicFiguresSandraFatmiHallRoute
   TribecaScheduleRoute: typeof TribecaScheduleRoute
   CultureLedgerIndexRoute: typeof CultureLedgerIndexRoute
   TribecaIndexRoute: typeof TribecaIndexRoute
@@ -267,6 +346,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/work': {
+      id: '/work'
+      path: '/work'
+      fullPath: '/work'
+      preLoaderRoute: typeof WorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/watch': {
       id: '/watch'
       path: '/watch'
@@ -279,6 +365,34 @@ declare module '@tanstack/react-router' {
       path: '/upload'
       fullPath: '/upload'
       preLoaderRoute: typeof UploadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/studios': {
+      id: '/studios'
+      path: '/studios'
+      fullPath: '/studios'
+      preLoaderRoute: typeof StudiosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/press': {
@@ -372,6 +486,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TribecaScheduleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/public-figures/sandra-fatmi-hall': {
+      id: '/public-figures/sandra-fatmi-hall'
+      path: '/public-figures/sandra-fatmi-hall'
+      fullPath: '/public-figures/sandra-fatmi-hall'
+      preLoaderRoute: typeof PublicFiguresSandraFatmiHallRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/models_/$slug': {
       id: '/models_/$slug'
       path: '/models/$slug'
@@ -407,10 +528,16 @@ const rootRouteChildren: RootRouteChildren = {
   ModelsRoute: ModelsRoute,
   PrRoute: PrRoute,
   PressRoute: PressRoute,
+  PrivacyRoute: PrivacyRoute,
+  ServicesRoute: ServicesRoute,
+  StudiosRoute: StudiosRoute,
+  TermsRoute: TermsRoute,
   UploadRoute: UploadRoute,
   WatchRoute: WatchRoute,
+  WorkRoute: WorkRoute,
   CultureLedgerArticleSlugRoute: CultureLedgerArticleSlugRoute,
   ModelsSlugRoute: ModelsSlugRoute,
+  PublicFiguresSandraFatmiHallRoute: PublicFiguresSandraFatmiHallRoute,
   TribecaScheduleRoute: TribecaScheduleRoute,
   CultureLedgerIndexRoute: CultureLedgerIndexRoute,
   TribecaIndexRoute: TribecaIndexRoute,
